@@ -1,8 +1,5 @@
 package cmatty.igacs;
 
-import funkin.modding.module.Module;
-import funkin.play.PlayState;
-
 class IgacsSongSystem extends Module
 {
 	override public function new()
@@ -16,14 +13,11 @@ class IgacsSongSystem extends Module
 	{
 		super.onSongLoaded(event);
 
-        var song = '${event.id}-${PlayState.instance.currentVariation}';
-        trace(song);
+		var song = '${event.id}-${PlayState.instance.currentVariation}';
+		trace(song);
 
-        switch(song)
-        {
-            case 'tutorial-default':
-
-            default:
-        }
+        var startingQueue:CutsceneQueue = new CutsceneQueue('$song-starting');
+        startingQueue.queueCutscene(song, CutsceneType.CUSTOM, {storyOnly: false, allowInCharting: true});
+        PlayState.instance.cutscenePlayer.setAutoPlayQueue(startingQueue, SongState.Starting);
 	}
 }
